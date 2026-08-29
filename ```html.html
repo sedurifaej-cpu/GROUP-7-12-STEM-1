@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Social Media and Digital Citizenship</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #222;
+
+            /* SOCIAL MEDIA THEMED BACKGROUND */
+            background-image:
+                linear-gradient(rgba(245, 247, 250, 0.90), rgba(245, 247, 250, 0.90)),
+                url("https://images.unsplash.com/photo-1556761175-b413da4baf72");
+
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background:
+                linear-gradient(rgba(20, 30, 50, 0.90), rgba(20, 30, 50, 0.90)),
+                url("https://images.unsplash.com/photo-1557682250-33bd709cbe85");
+
+            background-size: cover;
+            padding: 18px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #6dd5ed;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 40px;
+
+            background:
+                linear-gradient(rgba(15, 25, 45, 0.70), rgba(15, 25, 45, 0.70)),
+                url("https://images.unsplash.com/photo-1611162617474-5b21e879e113");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 21px;
+            margin-bottom: 30px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            background-color: #ffffff;
+            color: #17324d;
+            padding: 14px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero-button:hover {
+            transform: scale(1.05);
+        }
+
+        /* GENERAL SECTION */
+        section {
+            padding: 70px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 38px;
+            margin-bottom: 15px;
+            color: #17324d;
+        }
+
+        .section-description {
+            text-align: center;
+            max-width: 850px;
+            margin: 0 auto 40px;
+            color: #444;
+            font-size: 17px;
+        }
+
+        /* GLASS STYLE CONTENT */
+        .content-box {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(5px);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        /* ABOUT SECTION */
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-image {
+            width: 50%;
+            border-radius: 20px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .about-text {
+            width: 50%;
+        }
+
+        .about-text h3 {
+            font-size: 29px;
+            margin-bottom: 15px;
+            color: #17324d;
+        }
+
+        .about-text p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        /* CARDS */
+        .card-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.93);
+            padding: 25px;
+            width: 300px;
+            border-radius: 18px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            font-size: 23px;
+            margin-bottom: 12px;
+            color: #17324d;
+        }
+
+        .card p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* DIGITAL CITIZENSHIP */
+        .citizenship {
+            background:
+                linear-gradient(rgba(20, 40, 65, 0.88), rgba(20, 40, 65, 0.88)),
+                url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3");
+
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .citizenship .section-title {
+            color: white;
+        }
+
+        .citizenship .section-description {
+            color: #e3e8ed;
+        }
+
+        .rules {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .rule {
+            background: rgba(255,255,255,0.10);
+            border: 1px solid rgba(255,255,255,0.15);
+            backdrop-filter: blur(5px);
+            margin: 15px 0;
+            padding: 22px;
+            border-radius: 14px;
+        }
+
+        .rule h3 {
+            margin-bottom: 8px;
+            color: #79dcf0;
+        }
+
+        /* RISKS */
+        .risks {
+            background:
+                linear-gradient(rgba(240, 242, 245, 0.90), rgba(240, 242, 245, 0.90)),
+                url("https://images.unsplash.com/photo-1516321497487-e288fb19713f");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .risk-card {
+            text-align: left;
+            border-left: 6px solid #d9534f;
+        }
+
+        .risk-card h3 {
+            color: #d9534f;
+        }
+
+        /* TIPS */
+        .tips-list {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .tips-list li {
+            list-style: none;
+            background: rgba(255,255,255,0.92);
+            padding: 18px 22px;
+            margin: 12px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .tips-list li:hover {
+            transform: translateX(8px);
+        }
+
+        /* QUOTE */
+        .quote {
+            text-align: center;
+            padding: 90px 10%;
+            color: white;
+
+            background:
+                linear-gradient(rgba(10, 25, 45, 0.72), rgba(10, 25, 45, 0.72)),
+                url("https://images.unsplash.com/photo-1559028012-481c04fa702d");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .quote h2 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .quote p {
+            font-size: 21px;
+        }
+
+        /* FOOTER */
+        footer {
+            color: white;
+            text-align: center;
+            padding: 35px;
+
+            background:
+                linear-gradient(rgba(15, 25, 40, 0.95), rgba(15, 25, 40, 0.95)),
+                url("https://images.unsplash.com/photo-1518770660439-4636190af475");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        footer p {
+            margin: 7px;
+        }
+
+        /* MOBILE */
+        @media (max-width: 800px) {
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .about-container {
+                flex-direction: column;
+            }
+
+            .about-image,
+            .about-text {
+                width: 100%;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 7px;
+            }
+
+            section {
+                padding: 50px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">Social Media</a>
+        <a href="#citizenship">Digital Citizenship</a>
+        <a href="#risks">Risks</a>
+        <a href="#tips">Tips</a>
+    </nav>
+
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h1>Social Media & Digital Citizenship</h1>
+
+            <p>
+                Connect, communicate, create, and share responsibly
+                in today's digital world.
+            </p>
+
+            <a href="#about" class="hero-button">
+                Explore the Topic
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- SOCIAL MEDIA -->
+    <section id="about">
+
+        <h2 class="section-title">
+            What is Social Media?
+        </h2>
+
+        <p class="section-description">
+            Social media refers to internet-based websites and apps that let 
+            people create, share, and view content while building virtual communities.
+        </p>
+
+        <div class="content-box">
+
+            <div class="about-container">
+
+                <img
+                    class="about-image"
+                    src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0"
+                    alt="Person using social media"
+                >
+
+                <div class="about-text">
+
+                    <h3>Connecting People in a Digital World</h3>
+
+                    <p>
+                        Platforms such as Facebook, Instagram, TikTok,
+                        YouTube, and other social networks have become
+                        important tools for communication and information.
+                    </p>
+
+                    <p>
+                        With great connectivity comes great
+                        responsibility. What we post, share, and say online
+                        can influence other people and our digital identity.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BENEFITS -->
+    <section>
+
+        <h2 class="section-title">
+            Benefits of Social Media
+        </h2>
+
+        <p class="section-description">
+            Responsible use of social media can create opportunities
+            for learning, communication, and creativity.
+        </p>
+
+        <div class="card-container">
+
+            <div class="card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1521737711867-e3b97375f902"
+                    alt="People communicating"
+                >
+
+                <h3>Communication</h3>
+
+                <p>
+                    Stay connected with friends, family, classmates,
+                    and communities around the world.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1501504905252-473c47e087f8"
+                    alt="Student learning"
+                >
+
+                <h3>Education</h3>
+
+                <p>
+                    Find tutorials, educational resources,
+                    discussions, and useful information.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3"
+                    alt="Technology and creativity"
+                >
+
+                <h3>Creativity</h3>
+
+                <p>
+                    Express yourself through videos, artwork,
+                    photography, writing, and other forms of content.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DIGITAL CITIZENSHIP -->
+    <section class="citizenship" id="citizenship">
+
+        <h2 class="section-title">
+            Digital Citizenship
+        </h2>
+
+        <p class="section-description">
+            Being a good digital citizen means using technology
+            safely, respectfully, responsibly, and ethically.
+        </p>
+
+        <div class="rules">
+
+            <div class="rule">
+
+                <h3>01 — Be Respectful</h3>
+
+                <p>
+                    Treat others with respect and avoid cyberbullying,
+                    harassment, and hurtful behavior.
+                </p>
+
+            </div>
+
+            <div class="rule">
+
+                <h3>02 — Protect Your Privacy</h3>
+
+                <p>
+                    Keep passwords and sensitive personal information
+                    private and use appropriate privacy settings.
+                </p>
+
+            </div>
+
+            <div class="rule">
+
+                <h3>03 — Think Before You Post or Click</h3>
+
+                <p>
+                    Be careful with suspicious links, of your posts,
+                    comments, photos, and unexpected requests.
+                </p>
+
+            </div>
+
+            <div class="rule">
+
+                <h3>04 — Verify Information</h3>
+
+                <p>
+                    Check reliable sources before believing or sharing
+                    information found on social media.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RISKS -->
+    <section class="risks" id="risks">
+
+        <h2 class="section-title">
+            Common Online Risks
+        </h2>
+
+        <p class="section-description">
+            Understanding online risks can help us become safer
+            and more responsible social media users.
+        </p>
+
+        <div class="card-container">
+
+            <div class="card risk-card">
+
+                <h3>Cyberbullying</h3>
+
+                <p>
+                    Online harassment, insults, or harmful content
+                    can negatively affect individuals and communities.
+                </p>
+
+            </div>
+
+            <div class="card risk-card">
+
+                <h3>Misinformation</h3>
+
+                <p>
+                    False or misleading information can spread quickly
+                    across social media platforms.
+                </p>
+
+            </div>
+
+            <div class="card risk-card">
+
+                <h3>Privacy Risks</h3>
+
+                <p>
+                    Oversharing personal information can create
+                    privacy and security concerns.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TIPS -->
+    <section id="tips">
+
+        <h2 class="section-title">
+            Tips for Responsible Social Media Use
+        </h2>
+
+        <p class="section-description">
+            Small actions can make a big difference in becoming
+            a responsible digital citizen.
+        </p>
+
+        <ul class="tips-list">
+
+            <li>✅ Think before posting or commenting.</li>
+
+            <li>✅ Check reliable sources before sharing information.</li>
+
+            <li>✅ Keep your passwords private and secure.</li>
+
+            <li>✅ Respect other people's opinions and boundaries.</li>
+
+            <li>✅ Avoid participating in cyberbullying.</li>
+
+            <li>✅ Give credit to the original creator of content.</li>
+
+            <li>✅ Review your privacy settings regularly.</li>
+
+            <li>✅ Take healthy breaks from social media.</li>
+
+        </ul>
+
+    </section>
+
+
+    <!-- QUOTE -->
+    <section class="quote">
+
+        <h2>Your Digital Footprint Matters</h2>
+
+        <p>
+            Think before you click, post, comment, or share.
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p><strong>Social Media & Digital Citizenship</strong></p>
+
+        <p>Connect. Think. Share. Be Responsible.</p>
+
+        <p>12-STEM 1 - GROUP 7 </p>
+
+    </footer>
+
+</body>
+</html>
